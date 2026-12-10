@@ -37,6 +37,17 @@ HOSTCFLAGS_asn1_compiler.o = -I$(srctree)/include
 HOSTCFLAGS_sign-file.o = $(shell $(HOSTPKG_CONFIG) --cflags libcrypto 2> /dev/null)
 HOSTCFLAGS_sign-file.o += -I$(srctree)/tools/include/uapi/
 HOSTLDLIBS_sign-file = $(shell $(HOSTPKG_CONFIG) --libs libcrypto 2> /dev/null || echo -lcrypto)
+ifneq ($(wildcard /usr/include/openssl/cms.h),)
+ifneq ($(wildcard /usr/lib/x86_64-linux-gnu/libcrypto.so),)
+kbt-inc := $(filter %/prebuilts/kernel-build-tools/linux-x86/include,$(KBUILD_HOSTCFLAGS))
+kbt-lib := $(filter %/prebuilts/kernel-build-tools/linux-x86/lib64,$(KBUILD_HOSTLDFLAGS))
+ifneq ($(kbt-lib),)
+$(obj)/sign-file: KBUILD_HOSTCFLAGS := $(strip $(filter-out $(kbt-inc),$(KBUILD_HOSTCFLAGS)))
+$(obj)/sign-file: KBUILD_HOSTLDFLAGS := $(strip $(filter-out -L $(kbt-lib),$(KBUILD_HOSTLDFLAGS)))
+HOSTLDLIBS_sign-file = /usr/lib/x86_64-linux-gnu/libcrypto.so
+endif
+endif
+endif
 
 ifdef CONFIG_UNWINDER_ORC
 ifeq ($(ARCH),x86_64)
