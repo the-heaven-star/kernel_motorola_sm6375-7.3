@@ -703,6 +703,10 @@ struct snd_soc_dai_link_ch_map {
 	unsigned int codec_ch_mask;
 };
 
+#ifdef CONFIG_FOGOS_LEGACY_AUDIO
+#define SND_SOC_DAI_LINK_NO_HOST 1
+#endif
+
 struct snd_soc_dai_link {
 	/* config - must be set by machine driver */
 	const char *name;			/* Codec name */
@@ -794,6 +798,10 @@ struct snd_soc_dai_link {
 
 	/* Do not create a PCM for this DAI link (Backend link) */
 	unsigned int no_pcm:1;
+#ifdef CONFIG_FOGOS_LEGACY_AUDIO
+	unsigned int no_host_mode:2;
+	unsigned int dynamic_be:1;
+#endif
 
 	/* This DAI link can route to other DAI links at runtime (Frontend)*/
 	unsigned int dynamic:1;
@@ -1550,5 +1558,14 @@ static inline void _snd_soc_dpcm_mutex_assert_held_r(struct snd_soc_pcm_runtime 
 #include <sound/soc-component.h>
 #include <sound/soc-card.h>
 #include <sound/soc-jack.h>
+
+#if IS_ENABLED(CONFIG_FOGOS_LEGACY_AUDIO)
+static inline void snd_soc_card_change_online_state(struct snd_soc_card *card,
+						    int online)
+{
+	if (card && card->snd_card)
+		snd_card_change_online_state(card->snd_card, online);
+}
+#endif
 
 #endif

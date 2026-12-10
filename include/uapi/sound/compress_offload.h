@@ -141,9 +141,39 @@ struct snd_compr_codec_caps {
  * @SNDRV_COMPRESS_ENCODER_DELAY: no of samples inserted by the encoder at the
  * beginning of the track
  */
+struct snd_compr_audio_info {
+	__u32 frame_size;
+	__u32 reserved[15];
+} __attribute__((packed, aligned(4)));
+
+#define SND_COMPR_AUDIO_INFO
+
+#define SNDRV_COMPRESS_RENDER_MODE_AUDIO_MASTER 0
+#define SNDRV_COMPRESS_RENDER_MODE_STC_MASTER 1
+#define SNDRV_COMPRESS_RENDER_MODE_TTP 2
+
+#define SNDRV_COMPRESS_CLK_REC_MODE_NONE 0
+#define SNDRV_COMPRESS_CLK_REC_MODE_AUTO 1
+
+enum sndrv_compress_latency_mode {
+	SNDRV_COMPRESS_LEGACY_LATENCY_MODE = 0,
+	SNDRV_COMPRESS_LOW_LATENCY_MODE = 1,
+};
+
+
 enum sndrv_compress_encoder {
 	SNDRV_COMPRESS_ENCODER_PADDING = 1,
 	SNDRV_COMPRESS_ENCODER_DELAY = 2,
+	SNDRV_COMPRESS_PATH_DELAY = 3,
+	SNDRV_COMPRESS_RENDER_MODE = 4,
+	SNDRV_COMPRESS_CLK_REC_MODE = 5,
+	SNDRV_COMPRESS_RENDER_WINDOW = 6,
+	SNDRV_COMPRESS_START_DELAY = 7,
+	SNDRV_COMPRESS_ENABLE_ADJUST_SESSION_CLOCK = 8,
+	SNDRV_COMPRESS_ADJUST_SESSION_CLOCK = 9,
+	SNDRV_COMPRESS_LATENCY_MODE = 10,
+	SNDRV_COMPRESS_MIN_BLK_SIZE = 11,
+	SNDRV_COMPRESS_MAX_BLK_SIZE = 12,
 };
 
 /**
@@ -155,6 +185,9 @@ struct snd_compr_metadata {
 	 __u32 key;
 	 __u32 value[8];
 } __attribute__((packed, aligned(4)));
+
+/* Legacy APR get-metadata selector; separate from set-metadata keys. */
+#define SNDRV_COMPRESS_DSP_POSITION 10
 
 /* flags for struct snd_compr_task */
 #define SND_COMPRESS_TFLG_NEW_STREAM		(1<<0)	/* mark for the new stream data */
@@ -249,6 +282,10 @@ struct snd_compr_task_status {
 #define SNDRV_COMPRESS_DRAIN		_IO('C', 0x34)
 #define SNDRV_COMPRESS_NEXT_TRACK	_IO('C', 0x35)
 #define SNDRV_COMPRESS_PARTIAL_DRAIN	_IO('C', 0x36)
+
+/* Qualcomm APR gapless codec options used by the Fogos vendor HAL. */
+#define SNDRV_COMPRESS_SET_NEXT_TRACK_PARAM \
+	_IOW('C', 0x80, union snd_codec_options)
 
 
 #define SNDRV_COMPRESS_TASK_CREATE	_IOWR('C', 0x60, struct snd_compr_task)

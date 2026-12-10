@@ -153,5 +153,11 @@ source "sound/soc/sdw_utils/Kconfig"
 # generic frame-work
 source "sound/soc/generic/Kconfig"
 
+config FOGOS_LEGACY_AUDIO
+	bool "Fogos legacy Qualcomm APR audio interfaces"
+	help
+	  Retain hostless voice buffers and vendor PCM ioctls required by
+	  the existing Fogos APR audio HAL and stock ADSP firmware.
+
 endif	# SND_SOC
 

@@ -44,7 +44,19 @@
 #define SND_AUDIOCODEC_ALAC                  ((__u32) 0x0000000F)
 #define SND_AUDIOCODEC_APE                   ((__u32) 0x00000010)
 #define SND_AUDIOCODEC_OPUS_RAW              ((__u32) 0x00000011)
-#define SND_AUDIOCODEC_MAX                   SND_AUDIOCODEC_OPUS_RAW
+/* Legacy Qualcomm codec IDs used by the current Fogos APR HAL. */
+#define SND_AUDIOCODEC_TRUEHD                ((__u32) 0x00001001)
+#define SND_AUDIOCODEC_DTS_PASS_THROUGH      ((__u32) 0x00001002)
+#define SND_AUDIOCODEC_DTS_LBR               ((__u32) 0x00001003)
+#define SND_AUDIOCODEC_DTS_TRANSCODE_LOOPBACK ((__u32) 0x00001004)
+#define SND_AUDIOCODEC_PASS_THROUGH          ((__u32) 0x00001005)
+#define SND_AUDIOCODEC_MP2                   ((__u32) 0x00001006)
+#define SND_AUDIOCODEC_DTS_LBR_PASS_THROUGH  ((__u32) 0x00001007)
+#define SND_AUDIOCODEC_AC3                   ((__u32) 0x00001008)
+#define SND_AUDIOCODEC_AC3_PASS_THROUGH      ((__u32) 0x00001009)
+#define SND_AUDIOCODEC_DTS                   ((__u32) 0x0000100A)
+#define SND_AUDIOCODEC_EAC3                  ((__u32) 0x0000100B)
+#define SND_AUDIOCODEC_MAX                   SND_AUDIOCODEC_EAC3
 
 /*
  * Profile and modes are listed with bit masks. This allows for a
@@ -471,5 +483,13 @@ struct snd_codec {
 	__u32 pcm_format;
 	__u32 reserved[2];
 } __attribute__((packed, aligned(4)));
+
+#define COMPRESSED_TIMESTAMP_FLAG 0x0001
+struct snd_codec_metadata {
+	__u32 length;
+	__u32 offset;
+	__u64 timestamp;
+	__u32 reserved[4];
+};
 
 #endif
