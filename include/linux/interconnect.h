@@ -41,6 +41,10 @@ struct icc_bulk_data {
 	u32 peak_bw;
 };
 
+#ifdef CONFIG_INTERCONNECT_FOGOS_LEGACY
+struct icc_path *icc_get_by_id(struct device *dev, int src_id, int dst_id);
+#endif
+
 #if IS_ENABLED(CONFIG_INTERCONNECT)
 
 struct icc_path *of_icc_get(struct device *dev, const char *name);

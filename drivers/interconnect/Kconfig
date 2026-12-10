@@ -37,3 +37,9 @@ config INTERCONNECT_KUNIT_TEST
 	  If unsure, say N.
 
 endif
+
+config INTERCONNECT_FOGOS_LEGACY
+	bool "Legacy Fogos camera bandwidth paths"
+	depends on INTERCONNECT
+	help
+	  Retain numeric node lookups for the existing Fogos camera DT ABI.
