@@ -113,6 +113,20 @@ void serial_base_port_shutdown(struct uart_port *port)
 	serial_base_port_set_tx(port, port_dev, false);
 }
 
+/**
+ * uart_port_use_driver_managed_pm - retain a UART driver's own runtime PM
+ * @port: registered UART port, before it is opened
+ *
+ * Drivers which manage physical-device votes and deferred TX themselves must
+ * not also queue TX through serial_port_runtime_resume(). The serial-core
+ * child remains suspended; physical-device runtime PM is still driver-owned.
+ */
+void uart_port_use_driver_managed_pm(struct uart_port *port)
+{
+	WRITE_ONCE(port->port_dev->driver_managed_pm, true);
+}
+EXPORT_SYMBOL_GPL(uart_port_use_driver_managed_pm);
+
 static DEFINE_RUNTIME_DEV_PM_OPS(serial_port_pm,
 				 serial_port_runtime_suspend,
 				 serial_port_runtime_resume, NULL);

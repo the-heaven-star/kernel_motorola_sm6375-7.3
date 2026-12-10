@@ -146,6 +146,7 @@ DEFINE_PER_CPU(struct rnd_state, sched_rnd_state);
 
 #ifdef CONFIG_SCHED_PROXY_EXEC
 DEFINE_STATIC_KEY_TRUE(__sched_proxy_exec);
+EXPORT_SYMBOL_GPL(__sched_proxy_exec);
 static int __init setup_proxy_exec(char *str)
 {
 	bool proxy_enable = true;
@@ -6763,6 +6764,8 @@ __pick_next_task(struct rq *rq, struct rq_flags *rf)
 		p = pick_task_fair(rq, rf);
 		if (unlikely(p == RETRY_TASK))
 			goto restart;
+		if (p)
+			trace_android_rvh_replace_next_task_fair(rq, &p, rq->donor);
 
 		/* Assume the next prioritized class is idle_sched_class */
 		if (!p)
@@ -6780,6 +6783,8 @@ restart:
 		if (unlikely(p == RETRY_TASK))
 			goto restart;
 		if (p) {
+			if (class == &fair_sched_class)
+				trace_android_rvh_replace_next_task_fair(rq, &p, rq->donor);
 			put_prev_set_next_task(rq, rq->donor, p);
 			return p;
 		}

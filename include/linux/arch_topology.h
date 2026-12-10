@@ -94,6 +94,7 @@ void remove_cpu_topology(unsigned int cpuid);
 void reset_cpu_topology(void);
 int parse_acpi_topology(void);
 void freq_inv_set_max_ratio(int cpu, u64 max_rate);
+extern bool topology_update_done;
 
 /*
  * Architectures like ARM64 don't have reliable architectural way to get SMT

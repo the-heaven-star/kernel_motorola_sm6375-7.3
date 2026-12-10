@@ -713,6 +713,7 @@ extern char * const zone_names[MAX_NR_ZONES];
 
 extern int min_free_kbytes;
 extern int defrag_mode;
+extern atomic_long_t kswapd_waiters;
 
 void setup_per_zone_wmarks(void);
 void calculate_min_free_kbytes(void);

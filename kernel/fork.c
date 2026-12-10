@@ -844,6 +844,7 @@ static void __init set_max_threads(unsigned int max_threads_suggested)
 #ifdef CONFIG_ARCH_WANTS_DYNAMIC_TASK_STRUCT
 /* Initialized by the architecture: */
 int arch_task_struct_size __read_mostly;
+EXPORT_SYMBOL_GPL(arch_task_struct_size);
 #endif
 
 static void __init task_struct_whitelist(unsigned long *offset, unsigned long *size)
@@ -1030,6 +1031,7 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
 #endif
 	android_init_vendor_data(tsk, 1);
 	android_init_oem_data(tsk, 1);
+	android_init_dynamic_vendor_data(tsk);
 
 	trace_android_vh_dup_task_struct(tsk, orig);
 	return tsk;
