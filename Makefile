@@ -1416,7 +1416,7 @@ $(sort $(KBUILD_LDS) $(KBUILD_VMLINUX_OBJS) $(KBUILD_VMLINUX_LIBS)): . ;
 ifeq ($(origin KERNELRELEASE),file)
 filechk_kernel.release = $(srctree)/scripts/setlocalversion $(srctree)
 else
-filechk_kernel.release = echo $(KERNELRELEASE)
+filechk_kernel.release = echo '$(KERNELRELEASE)'
 endif
 
 # Store (new) KERNELRELEASE string in include/config/kernel.release
@@ -1481,7 +1481,7 @@ define filechk_utsrelease.h
 	  echo '"$(KERNELRELEASE)" exceeds $(uts_len) characters' >&2;    \
 	  exit 1;                                                         \
 	fi;                                                               \
-	echo \#define UTS_RELEASE \"$(KERNELRELEASE)\"
+	echo '#define UTS_RELEASE "$(KERNELRELEASE)"'
 endef
 
 define filechk_version.h
@@ -2094,7 +2094,7 @@ endif
 
 else # KBUILD_EXTMOD
 
-filechk_kernel.release = echo $(KERNELRELEASE)
+filechk_kernel.release = echo '$(KERNELRELEASE)'
 
 ###
 # External module support.
